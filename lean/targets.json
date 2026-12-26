@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee",
-      "source": {
-        "revision": "61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
-        "path": "README.md",
-        "sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
-        "authors": [
-          "Joshua B. Weinstein"
-        ],
-        "locator": "Joshua B. Weinstein, OEIS A399995, revision eight, lines five and six, the pair rule and the two explicit omissions.",
-        "prior_credit": "Joshua B. Weinstein proposed both omissions. Sean A. Irvine tabulated the sequence. Sarvesh Kapre obtained finite bounds on a first appearance. Formal Conjectures and Open Math Agents record the open question."
-      },
       "reading": {
         "en": {
           "statement": "Joshua B. Weinstein conjectures that neither $5$ nor $9$ ever occurs in this sequence. Is it true that every integer $n\\ge1$ satisfies $a(n)\\ne5$ and $a(n)\\ne9$?",
@@ -35,7 +23,43 @@
           "title": "Weinstein 的前项配对计数数列会一直缺少五和九吗",
           "value": "任一值出现一次便足以否定这个合取命题。肯定的回答需要对两个值和所有位置都成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both tests include the seed. No extra condition about infinitely many further omissions is imposed. A failure may involve either value.",
+        "correspondence": {
+          "conclusion": "Neither named value belongs to any generated prefix.",
+          "correspondence": "Every positive position is in a finite prefix. The first prefix consists of the seed. Each append uses every earlier pair in order of its larger index.",
+          "definitions": "Natural number lists with a single zero as seed. For each possible larger index in the list, count earlier positions whose values complete its value to the target. The range starts at zero and excludes the list length. The target is the last term. Every list is nonempty and every accessed index is in range.",
+          "hypotheses": "Set $a(1)=0$. For each integer $n\\ge2$, let $a(n)$ be the number of pairs of indices $1\\le i<j<n$ with $a(i)+a(j)=a(n-1)$. The last position $n-1$ is allowed. Equal values at different positions count separately.",
+          "reviewer": "site-review-7ULmZ0TxOvzK3GYE38ZVTZOxT-3qWUWoBvxv1aBo61I",
+          "scope": "Both tests include the seed. No extra condition about infinitely many further omissions is imposed. A failure may involve either value.",
+          "source_statement": "Joshua B. Weinstein conjectures that neither $5$ nor $9$ ever occurs in this sequence. Is it true that every integer $n\\ge1$ satisfies $a(n)\\ne5$ and $a(n)\\ne9$?"
+        },
+        "dependencies": "Natural addition, list ranges, initial segments, counting positions and list sums.",
+        "domains": "Natural number lists with a single zero as seed. For each possible larger index in the list, count earlier positions whose values complete its value to the target. The range starts at zero and excludes the list length. The target is the last term. Every list is nonempty and every accessed index is in range.",
+        "evidence": {
+          "audit_sha256": "a38daccd087e959e892eef6da7b93f70818cfa900696ef38b71a09e8777df4be",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36d8d88b42763fe4b30af0411b4fa5079491990ef5e37a8b630e48f7183e799c"
+        },
+        "nonvacuity": "The prefix with no append contains zero. The two next appends are zero and one. The indices of a pair must be different even when their entries agree.",
+        "preparer": "site-publication-61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+        "reviewer": "site-review-7ULmZ0TxOvzK3GYE38ZVTZOxT-3qWUWoBvxv1aBo61I",
+        "source_sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
+        "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee"
+      },
+      "source": {
+        "authors": [
+          "Joshua B. Weinstein"
+        ],
+        "locator": "Joshua B. Weinstein, OEIS A399995, revision eight, lines five and six, the pair rule and the two explicit omissions.",
+        "path": "README.md",
+        "prior_credit": "Joshua B. Weinstein proposed both omissions. Sean A. Irvine tabulated the sequence. Sarvesh Kapre obtained finite bounds on a first appearance. Formal Conjectures and Open Math Agents record the open question.",
+        "revision": "61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+        "sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b"
+      },
+      "state": "ready",
+      "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee"
     }
   }
 }
