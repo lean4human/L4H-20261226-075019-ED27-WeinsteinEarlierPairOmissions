@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "This is a one-term list rather than the empty list or a zero-indexed extra term.",
+      "clause": "seed",
+      "conclusion": "The base prefix has exactly the prescribed one initial term.",
+      "definitions": "Its value there is the list containing a single zero, which is official index one.",
+      "dependencies": "The base case uses the empty summation rule and the ordinary natural zero.",
+      "hypotheses": "No earlier positions exist before the seed and no pair is counted to create it.",
+      "nonvacuity": "At the next step one stored position admits no pair, so the next term is zero.",
+      "quantifiers": "The natural recursion begins at prefix parameter zero.",
+      "scope_and_credit": "Weinstein supplies the seed at line five of the fixed source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one stored term the only later-index choice is zero, whose earlier sublist is empty.",
+      "clause": "earlier",
+      "conclusion": "Only pairs among positions present before the append can contribute.",
+      "definitions": "The range of the old list length includes its final index and excludes the appended position.",
+      "dependencies": "List.range uses zero-based indexes; shifting all positions by one recovers the source indexing.",
+      "hypotheses": "Every position considered belongs to the already constructed finite prefix.",
+      "nonvacuity": "For the fourth term the last old position contains one and legitimately pairs with either zero.",
+      "quantifiers": "The later position j ranges over every valid index in the old list.",
+      "scope_and_credit": "The old-prefix convention is precisely line five and agrees with the examples in lines thirteen through fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two entries carrying zero are accepted as a pair when stored at different positions.",
+      "clause": "distinct",
+      "conclusion": "The count includes each unordered pair at most once and forbids the same position twice.",
+      "definitions": "Taking j values selects exactly indices strictly smaller than j.",
+      "dependencies": "The finite positional enumeration agrees with the independently checked cons-based pairCount.",
+      "hypotheses": "A list entry at index j is not one of the j entries preceding it.",
+      "nonvacuity": "The third term equals one using those two distinct zero positions.",
+      "quantifiers": "For each j all candidate left positions belong to the prefix of length j.",
+      "scope_and_credit": "Weinstein explicitly asks for distinct positions and does not require distinct values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Two zeros sum to zero, but a pair with one zero and one one does not.",
+      "clause": "sum",
+      "conclusion": "Only pairs whose values add to the target enter the result.",
+      "definitions": "The test compares the natural sum of the two recorded values with the preceding value.",
+      "dependencies": "The boolean natural equality reflects the corresponding ordinary equality proposition.",
+      "hypotheses": "The later position is in range, so its fallback value cannot affect any query.",
+      "nonvacuity": "The fourth term counts exactly the two sums of zero and one.",
+      "quantifiers": "The equality test is applied once per eligible earlier pair.",
+      "scope_and_credit": "This is the sum condition in the fixed original rule, independently of model coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the second and third terms the target is zero, though the old prefix lengths differ.",
+      "clause": "target",
+      "conclusion": "All admissible sums at an append are compared to the same last original term.",
+      "definitions": "The target is the last value in that prefix, which is precisely the preceding term.",
+      "dependencies": "Totality of getLastD is used only on the provably nonempty generated prefixes.",
+      "hypotheses": "The initial prefix is nonempty and appending preserves nonemptiness, so no fallback occurs.",
+      "nonvacuity": "Before the fourth term the target is one, and the two eligible pairs are observed directly.",
+      "quantifiers": "The recurrence assigns one target value to each nonempty existing prefix.",
+      "scope_and_credit": "Weinstein names the prior term as target; the corrected coefficient formula uses the same index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Prefix parameter one yields two entries, both zero.",
+      "clause": "append",
+      "conclusion": "Every new term is appended once, and existing terms keep their values and order.",
+      "definitions": "The old prefix is followed by a singleton holding its computed pair count.",
+      "dependencies": "List append and its induction rule ensure the correspondence to every official finite prefix.",
+      "hypotheses": "The count is computed on the old list before the new position exists.",
+      "nonvacuity": "The first eighty-three prefixes were checked by a separate positional enumeration.",
+      "quantifiers": "Each successor of the natural recursion performs one update.",
+      "scope_and_credit": "This reproduces the finite recursive rule published by Weinstein and the two index examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a later append ever creates five, the prefix ending there falsifies this clause.",
+      "clause": "five",
+      "conclusion": "No finite position in the official sequence may have value five.",
+      "definitions": "Nonmembership means no position in that prefix has value five.",
+      "dependencies": "The independently proved equivalence connects membership to the pointwise official formulation.",
+      "hypotheses": "The relevant lists are exactly the recursively generated prefixes.",
+      "nonvacuity": "One million verified terms avoid five, but the universal binder extends beyond that table.",
+      "quantifiers": "The exclusion of five is checked for each finite prefix under the outer universal binder.",
+      "scope_and_credit": "Weinstein explicitly named five in the early history and in line six of this edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single later occurrence of nine would falsify the conjunction even if five remained absent.",
+      "clause": "nine",
+      "conclusion": "No finite position in the official sequence may have value nine.",
+      "definitions": "Nonmembership of nine tests the numeral nine independently of five.",
+      "dependencies": "Official-index equivalence makes this clause exactly the pointwise exclusion with n at least one.",
+      "hypotheses": "The existing member test uses natural values stored in exact earlier-prefix order.",
+      "nonvacuity": "The independent million-term computation observes no nine, while the statement asks about all indices.",
+      "quantifiers": "The second exclusion quantifies over the same full family of finite prefixes.",
+      "scope_and_credit": "The same original line names nine alongside five, without requiring any other omission.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seed is included, and there is no untested gap between finite prefixes.",
+      "clause": "never",
+      "conclusion": "The pair of nonmembership claims covers the entire infinite sequence.",
+      "definitions": "The prefix with parameter k has k plus one official entries.",
+      "dependencies": "The induction and current-last-member facts give both directions of equivalence with official indexing.",
+      "hypotheses": "All relevant official indices are positive and correspond to one of these prefixes.",
+      "nonvacuity": "The verified initial prefix exemplifies the quantifier while the question remains open beyond finite checks.",
+      "quantifiers": "Every natural prefix parameter is quantified without a finite upper cutoff.",
+      "scope_and_credit": "The author names two values explicitly; the informal word many imposes no extra numerical threshold here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "36d8d88b42763fe4b30af0411b4fa5079491990ef5e37a8b630e48f7183e799c",
+  "repository": "lean4human/L4H-20261226-075019-ED27-WeinsteinEarlierPairOmissions",
+  "reviewer_operation": "site-review-7ULmZ0TxOvzK3GYE38ZVTZOxT-3qWUWoBvxv1aBo61I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target starts with the single official zero and appends exactly the pair count of distinct earlier positions summing to the previous term. The complete positive-index sequence is covered by the generated prefixes. Lean proves that their two universal nonmembership checks are equivalent to the two original pointwise assertions. No finite cutoff or auxiliary growth premise enters the target.",
+  "source_digest": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
+  "target_id": "proposition"
+}
