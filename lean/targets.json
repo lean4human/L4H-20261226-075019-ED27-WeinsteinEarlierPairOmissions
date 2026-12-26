@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-075019-ED27-WeinsteinEarlierPairOmissions",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee",
+      "source": {
+        "revision": "61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+        "path": "README.md",
+        "sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
+        "authors": [
+          "Joshua B. Weinstein"
+        ],
+        "locator": "Joshua B. Weinstein, OEIS A399995, revision eight, lines five and six, the pair rule and the two explicit omissions.",
+        "prior_credit": "Joshua B. Weinstein proposed both omissions. Sean A. Irvine tabulated the sequence. Sarvesh Kapre obtained finite bounds on a first appearance. Formal Conjectures and Open Math Agents record the open question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Joshua B. Weinstein conjectures that neither $5$ nor $9$ ever occurs in this sequence. Is it true that every integer $n\\ge1$ satisfies $a(n)\\ne5$ and $a(n)\\ne9$?",
+          "title": "Do five and nine stay out of Weinstein’s earlier pair counting sequence",
+          "value": "One occurrence of either value refutes the conjunction. A positive answer must cover every position for both values."
+        },
+        "zh": {
+          "statement": "Joshua B. Weinstein 猜想，$5$ 和 $9$ 都不会出现在这个数列中。是否对每个整数 $n\\ge1$ 都有 $a(n)\\ne5$ 且 $a(n)\\ne9$？",
+          "title": "Weinstein 的前项配对计数数列会一直缺少五和九吗",
+          "value": "任一值出现一次便足以否定这个合取命题。肯定的回答需要对两个值和所有位置都成立。"
+        }
+      }
+    }
+  }
 }
