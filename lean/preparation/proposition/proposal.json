@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 0",
+      "id": "seed",
+      "lean_fragment": "0 => [0]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "two earlier terms",
+      "id": "earlier",
+      "lean_fragment": "List.range xs.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct positions",
+      "id": "distinct",
+      "lean_fragment": "xs.take j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "as the sum",
+      "id": "sum",
+      "lean_fragment": "x + xs.getD j 0 == t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write a(n-1)",
+      "id": "target",
+      "lean_fragment": "xs.getLastD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is the number of ways",
+      "id": "append",
+      "lean_fragment": "xs ++ [weinsteinPairs xs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5 and 9",
+      "id": "five",
+      "lean_fragment": "5 ∉ weinsteinTerms k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "5 and 9",
+      "id": "nine",
+      "lean_fragment": "9 ∉ weinsteinTerms k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "never occur in this sequence",
+      "id": "never",
+      "lean_fragment": "∀ k : ℕ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+  "reading": {
+    "en": {
+      "contribution": "One occurrence of either value refutes the conjunction. A positive answer must cover every position for both values.",
+      "credit": "Joshua B. Weinstein proposed both omissions. Sean A. Irvine tabulated the sequence. Sarvesh Kapre obtained finite bounds on a first appearance. Formal Conjectures and Open Math Agents record the open question.",
+      "motivation": "The count first passes five on its way from four to six. It can decrease later. Can it ever land on either skipped value?",
+      "statement": "Joshua B. Weinstein conjectures that neither $5$ nor $9$ ever occurs in this sequence. Is it true that every integer $n\\ge1$ satisfies $a(n)\\ne5$ and $a(n)\\ne9$?",
+      "title": "Do five and nine stay out of Weinstein’s earlier pair counting sequence"
+    },
+    "zh": {
+      "contribution": "任一值出现一次便足以否定这个合取命题。肯定的回答需要对两个值和所有位置都成立。",
+      "credit": "Joshua B. Weinstein 提出这两个值都不出现的猜想。Sean A. Irvine 编制数表，Sarvesh Kapre 给出了首次出现所需的数值下界。Formal Conjectures 和 Open Math Agents 都收录了这一待解问题。",
+      "motivation": "计数第一次从四跳到六时越过了五，之后却还会下降。它会不会回到五或九？",
+      "statement": "Joshua B. Weinstein 猜想，$5$ 和 $9$ 都不会出现在这个数列中。是否对每个整数 $n\\ge1$ 都有 $a(n)\\ne5$ 且 $a(n)\\ne9$？",
+      "title": "Weinstein 的前项配对计数数列会一直缺少五和九吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-075019-ED27-WeinsteinEarlierPairOmissions",
+  "review_scope": {
+    "boundary_cases": "Both tests include the seed. No extra condition about infinitely many further omissions is imposed. A failure may involve either value.",
+    "correspondence": {
+      "conclusion": "Neither named value belongs to any generated prefix.",
+      "correspondence": "Every positive position is in a finite prefix. The first prefix consists of the seed. Each append uses every earlier pair in order of its larger index.",
+      "definitions": "Natural number lists with a single zero as seed. For each possible larger index in the list, count earlier positions whose values complete its value to the target. The range starts at zero and excludes the list length. The target is the last term. Every list is nonempty and every accessed index is in range.",
+      "hypotheses": "Set $a(1)=0$. For each integer $n\\ge2$, let $a(n)$ be the number of pairs of indices $1\\le i<j<n$ with $a(i)+a(j)=a(n-1)$. The last position $n-1$ is allowed. Equal values at different positions count separately.",
+      "reviewer": "site-review-7ULmZ0TxOvzK3GYE38ZVTZOxT-3qWUWoBvxv1aBo61I",
+      "scope": "Both tests include the seed. No extra condition about infinitely many further omissions is imposed. A failure may involve either value.",
+      "source_statement": "Joshua B. Weinstein conjectures that neither $5$ nor $9$ ever occurs in this sequence. Is it true that every integer $n\\ge1$ satisfies $a(n)\\ne5$ and $a(n)\\ne9$?"
+    },
+    "dependencies": "Natural addition, list ranges, initial segments, counting positions and list sums.",
+    "domains": "Natural number lists with a single zero as seed. For each possible larger index in the list, count earlier positions whose values complete its value to the target. The range starts at zero and excludes the list length. The target is the last term. Every list is nonempty and every accessed index is in range.",
+    "nonvacuity": "The prefix with no append contains zero. The two next appends are zero and one. The indices of a pair must be different even when their entries agree.",
+    "preparer": "site-publication-61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+    "reviewer": "site-review-7ULmZ0TxOvzK3GYE38ZVTZOxT-3qWUWoBvxv1aBo61I",
+    "source_sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
+    "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joshua B. Weinstein"
+    ],
+    "locator": "Joshua B. Weinstein, OEIS A399995, revision eight, lines five and six, the pair rule and the two explicit omissions.",
+    "path": "README.md",
+    "prior_credit": "Joshua B. Weinstein proposed both omissions. Sean A. Irvine tabulated the sequence. Sarvesh Kapre obtained finite bounds on a first appearance. Formal Conjectures and Open Math Agents record the open question.",
+    "revision": "61b93fb5bd8cc95ecf5dcdf4b80f3125da90e6ab",
+    "sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b"
+  },
+  "source_digest": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b",
+  "sources": {
+    "README.md": {
+      "sha256": "68b3e3e92f9e299379fa2087ea6c64f45c27b25c6577d23641de2030b54f103b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Count\n\ndef weinsteinPairs (xs : List ℕ) (t : ℕ) : ℕ :=\n  ((List.range xs.length).map fun j =>\n    ((xs.take j).countP fun x => x + xs.getD j 0 == t)).sum\n\ndef weinsteinTerms : ℕ → List ℕ\n  | 0 => [0]\n  | k + 1 =>\n      let xs := weinsteinTerms k\n      xs ++ [weinsteinPairs xs (xs.getLastD 0)]\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 5 ∉ weinsteinTerms k ∧ 9 ∉ weinsteinTerms k\n",
+    "state": "preparing",
+    "target_digest": "aec4a1a2c5d642b3ae00a8f10c9b3b31745df7cc2b6202e172ab4f5b528d4aee"
+  },
+  "target_id": "proposition"
+}
